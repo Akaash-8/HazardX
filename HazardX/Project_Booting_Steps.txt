@@ -1,0 +1,24 @@
+PostgreSQL runs as a background Windows service, so it should already be running automatically 
+you don't need to manually start it. If pgAdmin can't connect later, that's the only time you'd need 
+to check Windows Services for 'postgresql-x64-18' and start it manually.
+
+--Open VS Code, then File → Open Folder → select your HazardX folder (E:\Akaash\HazardX).
+This gives you access to all your files again.
+
+Open a terminal inside VS Code (Terminal → New Terminal), then run:
+" hazardx-env\Scripts\activate " — your prompt should show (hazardx-env) again.
+Everything (uvicorn, python, pip) only works correctly with this active.
+
+
+In that same terminal, run: uvicorn main:app --reload — wait for 'Application startup complete.'
+This starts your API server (and reloads your trained model into memory).
+
+Go to http://127.0.0.1:8000/docs to test the API directly, or http://127.0.0.1:8000/hazards to
+see saved records. Your server needs to stay running in that terminal the whole time you're working.
+
+
+Just double-click map_test.html (or drag it into a browser tab) whenever you want to view the map 
+it's a plain file, no server needed for the HTML itself, but it DOES need your FastAPI server (step 4) 
+running to fetch live hazard data.
+
+

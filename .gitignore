@@ -1,0 +1,24 @@
+# Python virtual environments and caches
+hazardx-env/
+__pycache__/
+
+# Frontend dependencies
+node_modules/
+
+# Datasets
+**/[Dd]ataset/
+**/[Dd]atasets/
+**/*[Dd]ataset*/
+**/[Pp]othole-detection-2/
+
+# Training outputs and uploaded/generated files
+runs/
+**/runs/
+uploaded_images/
+**/uploaded_images/
+
+# Model weights
+*.pt
+
+# Environment configuration
+.env*
