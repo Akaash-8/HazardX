@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import './App.css';
+import MapView from './MapView';
 
 function App() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [view, setView] = useState('upload');
 
   const handleFileChange = (event) => {
     setSelectedFile(event.target.files[0]);
@@ -49,30 +51,37 @@ function App() {
   };
 
   return (
-    <div style={{ padding: '40px', fontFamily: 'sans-serif', maxWidth: '600px', margin: '0 auto' }}>
-      <h1>HazardX</h1>
-      <p>Upload a photo of a road hazard to report it.</p>
+    <div style={{ padding: '20px', fontFamily: 'sans-serif' }}>
+      <h1 style={{ textAlign: 'center' }}>HazardX</h1>
 
-      <input type="file" accept="image/*" onChange={handleFileChange} />
-      <br /><br />
+      <div style={{ textAlign: 'center', marginBottom: '20px' }}>
+        <button onClick={() => setView('upload')}>Report a Hazard</button>
+        <button onClick={() => setView('map')} style={{ marginLeft: '10px' }}>View Map</button>
+      </div>
 
-      <button onClick={handleUpload} disabled={!selectedFile || loading}>
-        {loading ? 'Analyzing...' : 'Upload & Detect'}
-      </button>
-
-      {result && (
-        <div style={{ marginTop: '30px' }}>
-          <h2>{result.message}</h2>
-          <p>Hazards found: {result.hazard_count}</p>
-          <ul>
-            {result.detections.map((d, i) => (
-              <li key={i}>
-                {d.class} — {(d.confidence * 100).toFixed(1)}% confidence
-              </li>
-            ))}
-          </ul>
+      {view === 'upload' && (
+        <div style={{ maxWidth: '600px', margin: '0 auto' }}>
+          <p>Upload a photo of a road hazard to report it.</p>
+          <input type="file" accept="image/*" onChange={handleFileChange} />
+          <br /><br />
+          <button onClick={handleUpload} disabled={!selectedFile || loading}>
+            {loading ? 'Analyzing...' : 'Upload & Detect'}
+          </button>
+          {result && (
+            <div style={{ marginTop: '30px' }}>
+              <h2>{result.message}</h2>
+              <p>Hazards found: {result.hazard_count}</p>
+              <ul>
+                {result.detections.map((d, i) => (
+                  <li key={i}>{d.class} — {(d.confidence * 100).toFixed(1)}% confidence</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       )}
+
+      {view === 'map' && <MapView />}
     </div>
   );
 }

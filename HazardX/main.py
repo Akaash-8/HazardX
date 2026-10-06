@@ -87,6 +87,7 @@ async def detect_hazards(
             "detections": detections
         }
 
+@app.get("/hazards")
 def get_hazards():
     db = SessionLocal()
     hazards = db.query(Hazard).all()
