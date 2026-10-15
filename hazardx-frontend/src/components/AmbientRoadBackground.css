@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Ambient Road & Topographic Background
+   Lightweight, Non-interactive, Low-opacity Vector Layer
+   Optimized with GPU containment and mobile battery-saver throttling
+   ========================================================================== */
+
+.hazardx-ambient-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  overflow: hidden;
+  transition: opacity var(--transition-normal);
+  contain: strict;
+  transform: translate3d(0, 0, 0);
+  will-change: opacity;
+}
+
+.ambient-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  shape-rendering: geometricPrecision;
+}
+
+/* Light Theme Styling (Default): Extremely subtle, clean slate lines with soft amber */
+.hazardx-ambient-background,
+[data-theme="light"] .hazardx-ambient-background {
+  opacity: 0.06;
+  color: #475569;
+}
+
+.hazardx-ambient-background .grid-line,
+[data-theme="light"] .grid-line {
+  stroke: rgba(100, 116, 139, 0.25);
+}
+
+.hazardx-ambient-background .contour-line,
+[data-theme="light"] .contour-line {
+  stroke: rgba(100, 116, 139, 0.4);
+}
+
+.hazardx-ambient-background .road-arterial,
+[data-theme="light"] .road-arterial {
+  stroke: rgba(71, 85, 105, 0.65);
+}
+
+.hazardx-ambient-background .road-feeder,
+[data-theme="light"] .road-feeder {
+  stroke: rgba(100, 116, 139, 0.45);
+}
+
+.hazardx-ambient-background .hazard-core-dot,
+[data-theme="light"] .hazard-core-dot {
+  fill: #d97706;
+}
+
+.hazardx-ambient-background .hazard-pulse-ring,
+[data-theme="light"] .hazard-pulse-ring {
+  stroke: #d97706;
+}
+
+/* Dark Theme Styling: Technical night-ops aesthetic, deep cyan/slate lines, amber points */
+[data-theme="dark"] .hazardx-ambient-background {
+  opacity: 0.12;
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .grid-line {
+  stroke: rgba(56, 189, 248, 0.18);
+}
+
+[data-theme="dark"] .contour-line {
+  stroke: rgba(148, 163, 184, 0.25);
+}
+
+[data-theme="dark"] .road-arterial {
+  stroke: rgba(56, 189, 248, 0.45);
+}
+
+[data-theme="dark"] .road-feeder {
+  stroke: rgba(148, 163, 184, 0.35);
+}
+
+[data-theme="dark"] .hazard-core-dot {
+  fill: #f59e0b;
+}
+
+[data-theme="dark"] .hazard-pulse-ring {
+  stroke: #f59e0b;
+}
+
+/* Subtle Road Markings Animation (Hardware Composited) */
+.road-flow-1 {
+  stroke-dasharray: 12 18;
+  animation: ambientRoadFlow 40s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.road-flow-2 {
+  stroke-dasharray: 8 16;
+  animation: ambientRoadFlow 32s linear infinite reverse;
+  will-change: stroke-dashoffset;
+}
+
+.road-flow-3 {
+  stroke-dasharray: 10 20;
+  animation: ambientRoadFlow 48s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.road-feeder {
+  stroke-dasharray: 4 8;
+  opacity: 0.7;
+}
+
+@keyframes ambientRoadFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 1000;
+  }
+}
+
+/* Amber Hazard Points Gentle Pulsing */
+.hazard-core-dot {
+  opacity: 0.9;
+  filter: drop-shadow(0 0 2px rgba(245, 158, 11, 0.4));
+}
+
+.hazard-pulse-ring {
+  fill: none;
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ambientHazardPulse 3.6s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.hazard-pulse-ring.ring-2 {
+  animation-delay: 1.2s;
+}
+
+.delay-1 .hazard-pulse-ring {
+  animation-delay: 0.7s;
+}
+.delay-1 .hazard-pulse-ring.ring-2 {
+  animation-delay: 1.9s;
+}
+
+.delay-2 .hazard-pulse-ring {
+  animation-delay: 1.4s;
+}
+.delay-2 .hazard-pulse-ring.ring-2 {
+  animation-delay: 2.6s;
+}
+
+.delay-3 .hazard-pulse-ring {
+  animation-delay: 2.1s;
+}
+.delay-3 .hazard-pulse-ring.ring-2 {
+  animation-delay: 3.3s;
+}
+
+.delay-4 .hazard-pulse-ring {
+  animation-delay: 2.8s;
+}
+.delay-4 .hazard-pulse-ring.ring-2 {
+  animation-delay: 4.0s;
+}
+
+@keyframes ambientHazardPulse {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.75;
+  }
+  60% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Mobile & Low-Power Optimization:
+   Pause continuous SVG stroke-dashoffset recalculations and secondary rings on smaller screens
+   to save battery and ensure 60fps interaction smoothness */
+@media (max-width: 768px) {
+  .road-flow-1,
+  .road-flow-2,
+  .road-flow-3 {
+    animation: none !important;
+  }
+  .hazard-pulse-ring.ring-2 {
+    display: none !important;
+  }
+  .hazard-pulse-ring {
+    animation-duration: 4.5s;
+  }
+}
+
+/* Accessibility: Strictly Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .hazardx-ambient-background *,
+  .road-flow-1,
+  .road-flow-2,
+  .road-flow-3,
+  .hazard-pulse-ring {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hazard-pulse-ring {
+    opacity: 0.3 !important;
+    transform: scale(1) !important;
+  }
+}
