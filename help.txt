@@ -1,0 +1,67 @@
+========================================================================
+HazardX — Operational Cheatsheet & Developer Quick Reference (v1.0.0)
+========================================================================
+
+1. BACKEND STARTUP (FastAPI on Port 8000)
+------------------------------------------------------------------------
+Option A (One-Click):
+  Double-click `HazardX\Start-Backend.bat`
+
+Option B (PowerShell / Terminal):
+  cd HazardX
+  .\hazardx-env\Scripts\activate
+  uvicorn main:app --reload --host 127.0.0.1 --port 8000
+
+API Docs:    http://127.0.0.1:8000/docs
+ReDoc:       http://127.0.0.1:8000/redoc
+API Health:  http://127.0.0.1:8000/
+
+
+2. FRONTEND STARTUP (Vite + React 19 on Port 5173)
+------------------------------------------------------------------------
+Option A (One-Click):
+  Double-click `hazardx-frontend\Start-Frontend.bat`
+
+Option B (PowerShell / Terminal):
+  cd hazardx-frontend
+  npm run dev
+
+Web UI:      http://localhost:5173
+
+
+3. POSTGRESQL DATABASE SERVICE
+------------------------------------------------------------------------
+PostgreSQL runs as a background Windows service ('postgresql-x64-18').
+Verify service status in PowerShell:
+  Get-Service -Name "*postgres*"
+
+To initialize or inspect database:
+  cd HazardX
+  .\hazardx-env\Scripts\activate
+  python init_db.py
+  python inspect_db.py
+
+
+4. RUNNING TEST SUITES
+------------------------------------------------------------------------
+Activate backend environment and execute:
+  cd HazardX
+  .\hazardx-env\Scripts\activate
+
+  python test_auth_security.py
+  python test_duplicate_detection.py
+  python test_e2e_duplicate_flow.py
+  python test_e2e_image_persistence.py
+  python test_password_reset.py
+  python test_api.py
+  python test_detect_endpoint.py
+  python test_unverified_detect.py
+  python test_presets_inference.py
+
+
+5. GIT VERSION CONTROL
+------------------------------------------------------------------------
+Remote: https://github.com/Akaash-8/HazardX.git
+Branch: main
+Tag:    v1.0.0 / v1.0
+========================================================================

@@ -115,10 +115,12 @@ Initial Foundation            Heatwave / Heatmap Toggle      Advanced Multi-Moda
 
 ---
 
-## 3. Git Repository Summary Statistics
+## 3. Git Repository Summary Statistics & Release History
 
-- **Total Commits in History:** 2
-- **Initial Commit:** `2203653` (Sep 12, 2026)
-- **Latest Commit:** `d364a20` (Oct 6, 2026)
-- **Active Working Tree Files:** 35 untracked and modified core files (backend models, services, deduplication engine, and frontend modular views).
-- **Primary Branches:** `main` (active tracking branch).
+- **Production Release Tag:** `v1.0.0` / `v1.0`
+- **Initial Foundation Commit:** `2203653` (Sep 12, 2026) — Initial commit: backend, basic YOLO, and React scaffolding
+- **Milestone Commit:** `d364a20` (Oct 6, 2026) — Heatwave / spatial density toggle
+- **Platform Release Commit:** `986e4bd` (Oct 15, 2026) — Release v1.0.0: HazardX AI Road Hazard Intelligence Platform
+- **Release Documentation:** Root `README.md`, developer guides, frontend documentation, and release metadata
+- **Primary Branches:** `main` (active tracking branch synchronized with `origin/main`)
+- **Repository Health:** Clean working tree, all 9 verification test suites passing, zero dangling branches.
