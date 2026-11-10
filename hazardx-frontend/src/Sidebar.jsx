@@ -241,7 +241,7 @@ function Sidebar({
               <span>Shortcuts (?)</span>
             </button>
           </div>
-          <div style={{ fontSize: '9.5px', color: '#475569', marginTop: '2px' }}>HazardX Core v2.4.0</div>
+          <div style={{ fontSize: '9.5px', color: '#475569', marginTop: '2px' }}>HazardX Core v1.0.8</div>
         </div>
       </aside>
     </>

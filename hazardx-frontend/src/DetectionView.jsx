@@ -24,7 +24,7 @@ import {
   ChevronUp,
   GitMerge
 } from 'lucide-react';
-import { runDetectionInference, linkHazardObservation, createCanonicalHazard } from './api';
+import { runDetectionInference, linkHazardObservation, createCanonicalHazard, API_BASE } from './api';
 import CameraModal from './CameraModal';
 import LocationPickerModal from './LocationPickerModal';
 import DuplicateReviewModal from './components/DuplicateReviewModal';
@@ -76,21 +76,21 @@ function DetectionView({ onSaveReport, onNavigateToMap, currentUser, onUserStats
   const samplePresets = [
     {
       name: 'NH-44 Pothole Cluster',
-      url: 'http://127.0.0.1:8000/uploaded_images/381e5c47-4f4e-4643-82ef-2fb80513db72.jpg',
+      url: '/presets/nh44_pothole.jpg',
       lat: 13.2916,
       lng: 77.7340,
       road: 'NH-44 (Bellary Road, KM 14.2)'
     },
     {
       name: 'Outer Ring Road Sub-base Cavity',
-      url: 'http://127.0.0.1:8000/uploaded_images/335f1f93-a294-4f5a-82ab-9687a4884ce2.jpg',
+      url: '/presets/orr_cavity.jpg',
       lat: 12.9786,
       lng: 77.3640,
       road: 'Outer Ring Road (ORR - Hebbal)'
     },
     {
       name: 'Devanahalli Asphalt Edge Failure',
-      url: 'http://127.0.0.1:8000/uploaded_images/6a6c91c7-4623-4ece-a93b-2f5bbe91968b.jpg',
+      url: '/presets/devanahalli_edge.jpg',
       lat: 13.2336,
       lng: 77.7099,
       road: 'Devanahalli Arterial Bypass (SH-104)'
@@ -339,7 +339,7 @@ function DetectionView({ onSaveReport, onNavigateToMap, currentUser, onUserStats
 
       let displayMessage = err.message || 'Detection service encountered an error.';
       if (isNetworkIssue) {
-        displayMessage = 'Cannot connect to HazardX backend API at http://127.0.0.1:8000. Please verify that the backend server is running.';
+        displayMessage = `Cannot connect to HazardX backend API at ${API_BASE}. Please verify that the backend server is running.`;
       }
 
       setResult({

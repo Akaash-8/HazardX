@@ -1,24 +1,41 @@
 # Python virtual environments and caches
 hazardx-env/
 __pycache__/
+*.pyc
 
-# Frontend dependencies
+# Frontend dependencies and build outputs
 node_modules/
+dist/
+dist-ssr/
+*.local
 
-# Datasets
+# Datasets (large training splits)
 **/[Dd]ataset/
 **/[Dd]atasets/
 **/*[Dd]ataset*/
 **/[Pp]othole-detection-2/
 
-# Training outputs and uploaded/generated files
-runs/
-**/runs/
-uploaded_images/
-**/uploaded_images/
-
-# Model weights
+# Model weights (ignore baseline weights, track custom trained best.pt)
 *.pt
+!HazardX/runs/detect/train-4/weights/best.pt
+
+# Training runs (ignore intermediate checkpoints, track best.pt)
+runs/*
+HazardX/runs/*
+!HazardX/runs/detect/
+HazardX/runs/detect/*
+!HazardX/runs/detect/train-4/
+HazardX/runs/detect/train-4/*
+!HazardX/runs/detect/train-4/weights/
+HazardX/runs/detect/train-4/weights/*
+!HazardX/runs/detect/train-4/weights/best.pt
+
+# Uploaded images (track seed images and crops, ignore runtime temp files)
+HazardX/uploaded_images/*
+!HazardX/uploaded_images/*.jpg
+!HazardX/uploaded_images/crops/
+HazardX/uploaded_images/crops/*
+!HazardX/uploaded_images/crops/*.jpg
 
 # Environment configuration
 .env*

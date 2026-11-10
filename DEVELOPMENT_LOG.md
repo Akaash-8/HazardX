@@ -117,7 +117,7 @@ Initial Foundation            Heatwave / Heatmap Toggle      Advanced Multi-Moda
 
 ## 3. Git Repository Summary Statistics & Release History
 
-- **Production Release Tag:** `v1.0.0` / `v1.0`
+- **Production Release Tag:** `v1.0.8` (Synchronized Full Platform Release)
 - **Initial Foundation Commit:** `2203653` (Sep 12, 2026) — Initial commit: backend, basic YOLO, and React scaffolding
 - **Milestone Commit:** `d364a20` (Oct 6, 2026) — Heatwave / spatial density toggle
 - **Platform Release Commit:** `986e4bd` (Oct 15, 2026) — Release v1.0.0: HazardX AI Road Hazard Intelligence Platform

@@ -1,6 +1,6 @@
 # HazardX — AI Road Hazard Intelligence Platform
 
-[![Release](https://img.shields.io/badge/Release-v1.0.0-00f2fe?style=for-the-badge&logo=github)](https://github.com/Akaash-8/HazardX/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/Release-v1.0.8-00f2fe?style=for-the-badge&logo=github)](https://github.com/Akaash-8/HazardX/releases/tag/v1.0.8)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react)](https://react.dev)
@@ -113,7 +113,7 @@ HazardX prevents redundant work orders and map clutter through a 4-stage hybrid 
 HazardX - Project/
 ├── README.md                             # Repository documentation and setup guide
 ├── DEVELOPMENT_LOG.md                    # Chronological engineering log and git milestones
-├── PROJECT_REPORT.md                     # Comprehensive technical audit report (v2.4.0)
+├── PROJECT_REPORT.md                     # Comprehensive technical audit report (v1.0.8)
 ├── help.txt                              # Quickstart cheatsheet and operational guide
 ├── .gitignore                            # Git exclusion rules (caches, models, venvs)
 │
@@ -326,3 +326,4 @@ This project is licensed under the **MIT License**.
 - **Mapping:** Tiles provided by OpenStreetMap contributors, CartoDB, and Esri.
 - **Iconography:** Lucide Icons.
 - **Created & Maintained By:** Akaash-8 & the HazardX Engineering Team.
+

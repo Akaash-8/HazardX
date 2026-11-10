@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Camera, AlertTriangle, Eye, X, ZoomIn } from 'lucide-react';
+import { API_BASE } from '../api';
 
-export const BACKEND_URL = 'http://127.0.0.1:8000';
+export const BACKEND_URL = API_BASE;
 
 /**
  * Normalizes any database image_path or URL into a valid, reachable browser URL.

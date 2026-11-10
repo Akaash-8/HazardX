@@ -73,7 +73,7 @@ from email_service import (
     EmailDeliveryError
 )
 
-app = FastAPI(title="HazardX AI Road Intelligence API", version="2.4.0")
+app = FastAPI(title="HazardX AI Road Intelligence API", version="1.0.8")
 
 app.add_middleware(
     CORSMiddleware,
@@ -95,7 +95,9 @@ if not os.path.exists(MODEL_PATH):
 if not os.path.exists(MODEL_PATH):
     MODEL_PATH = os.path.join(BASE_DIR, "yolov8s.pt")
 if not os.path.exists(MODEL_PATH):
-    MODEL_PATH = "runs/detect/train-4/weights/best.pt"
+    MODEL_PATH = os.path.join(BASE_DIR, "yolov8n.pt")
+if not os.path.exists(MODEL_PATH):
+    MODEL_PATH = "yolov8n.pt"
 
 model = None
 
@@ -200,7 +202,7 @@ def serialize_user(user: User, db=None) -> dict:
 def read_root():
     return {
         "message": "HazardX AI Road Hazard Intelligence API is running",
-        "version": "2.4.0",
+        "version": "1.0.8",
         "model_loaded": model is not None
     }
 

@@ -3,7 +3,7 @@ import './App.css';
 import Sidebar from './Sidebar';
 import Dashboard from './Dashboard';
 import { enrichHazardData } from './data/infrastructureData';
-import { fetchCurrentUser, clearAuthToken, verifyEmailToken, resendVerificationEmail } from './api';
+import { fetchCurrentUser, clearAuthToken, verifyEmailToken, resendVerificationEmail, API_BASE } from './api';
 import PotholeMascot from './components/PotholeMascot';
 import ContributionToast from './components/ContributionToast';
 import NotFoundRoadView from './components/NotFoundRoadView';
@@ -123,7 +123,7 @@ function App() {
   const fetchHazards = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://127.0.0.1:8000/hazards');
+      const response = await fetch(`${API_BASE}/hazards`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const rawData = await response.json();
       const enriched = enrichHazardData(rawData);

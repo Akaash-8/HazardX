@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:8008@localhost:5432/hazardx")
+if DATABASE_URL and DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -141,22 +143,26 @@ class LoginAttempt(Base):
     is_successful = Column(Boolean, default=False, nullable=False)
 
 # Ensure tables and columns exist
-Base.metadata.create_all(bind=engine)
-with engine.connect() as conn:
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS user_id INTEGER;"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS submission_id INTEGER;"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS severity VARCHAR(50) DEFAULT 'MODERATE';"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS status VARCHAR(50) DEFAULT 'detected';"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS road_name VARCHAR(255);"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS canonical_hazard_id INTEGER;"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS observation_count INTEGER DEFAULT 1;"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS crop_path VARCHAR(500);"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS perceptual_hash VARCHAR(64);"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS feature_vector TEXT;"))
-    conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS last_reported_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;"))
-    conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMP;"))
-    conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMP;"))
-    conn.execute(text("UPDATE users SET email_verified_at = created_at WHERE email_verified_at IS NULL AND email IN ('surveyor@hazardx.org', 'contributor1@hazardx.org');"))
-    conn.execute(text("UPDATE hazards SET image_path = REPLACE(image_path, '\\\\', '/') WHERE image_path LIKE '%\\\\%';"))
-    conn.execute(text("UPDATE submissions SET image_path = REPLACE(image_path, '\\\\', '/') WHERE image_path LIKE '%\\\\%';"))
-    conn.commit()
+try:
+    Base.metadata.create_all(bind=engine)
+    with engine.connect() as conn:
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS user_id INTEGER;"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS submission_id INTEGER;"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS severity VARCHAR(50) DEFAULT 'MODERATE';"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS status VARCHAR(50) DEFAULT 'detected';"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS road_name VARCHAR(255);"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS canonical_hazard_id INTEGER;"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS observation_count INTEGER DEFAULT 1;"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS crop_path VARCHAR(500);"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS perceptual_hash VARCHAR(64);"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS feature_vector TEXT;"))
+        conn.execute(text("ALTER TABLE hazards ADD COLUMN IF NOT EXISTS last_reported_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;"))
+        conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMP;"))
+        conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMP;"))
+        conn.execute(text("UPDATE users SET email_verified_at = created_at WHERE email_verified_at IS NULL AND email IN ('surveyor@hazardx.org', 'contributor1@hazardx.org');"))
+        conn.execute(text("UPDATE hazards SET image_path = REPLACE(image_path, '\\\\', '/') WHERE image_path LIKE '%\\\\%';"))
+        conn.execute(text("UPDATE submissions SET image_path = REPLACE(image_path, '\\\\', '/') WHERE image_path LIKE '%\\\\%';"))
+        conn.commit()
+except Exception as e:
+    import logging
+    logging.getLogger(__name__).warning(f"Database table verification deferred: {e}")

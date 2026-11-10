@@ -1,5 +1,6 @@
 # HazardX Frontend — React 19 GIS & AI Road Hazard Web Console
 
+[![Version](https://img.shields.io/badge/Version-v1.0.8-00f2fe?style=flat-square)](https://github.com/Akaash-8/HazardX/releases/tag/v1.0.8)
 [![React](https://img.shields.io/badge/React-19.2-61dafb?style=flat-square&logo=react)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-6.2-646cff?style=flat-square&logo=vite)](https://vitejs.dev)
 [![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?style=flat-square&logo=leaflet)](https://leafletjs.com)

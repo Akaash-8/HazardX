@@ -1,7 +1,7 @@
 # HazardX — AI Road Hazard Intelligence Platform
 ## Comprehensive Architectural, Technical, and Operational Project Report
 
-**Document Version:** 2.4.0  
+**Document Version:** 1.0.8  
 **Audit Date:** October 15, 2026  
 **Scope:** Full repository codebase inspection (`HazardX/` backend, `hazardx-frontend/` frontend, database schemas, API routes, machine learning pipelines, GIS cartography, and test suites).  
 **Authorship / Audit Status:** Antigravity Autonomous Systems Engineering & Codebase Audit.  
@@ -257,7 +257,7 @@ Workflow 2: Contributor Verification & Telemetry Upload
 
 | Method | Endpoint | Authentication Level | Purpose / Description |
 |---|---|---|---|
-| `GET` | `/` | Public | System health check, API version (`2.4.0`), and YOLO model loading status |
+| `GET` | `/` | Public | System health check, API version (`1.0.8`), and YOLO model loading status |
 | `POST` | `/auth/register` | Public | Contributor registration with NIST password rules, zxcvbn evaluation, and token dispatch |
 | `POST` | `/auth/verify-email` | Public | Single-use token verification (POST payload), activating verified contributor privileges |
 | `GET` | `/auth/verify-email` | Public | Browser direct URL handler for email verification links |

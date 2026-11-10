@@ -73,7 +73,7 @@ export default function ProjectTimeline() {
           </p>
         </div>
         <span className="status-pill status-healthy" style={{ fontSize: '10px' }}>
-          v2.4.0 Production Release
+          v1.0.8 Production Release
         </span>
       </div>
 
